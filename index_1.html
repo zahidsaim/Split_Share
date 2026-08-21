@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitShare — Share subscriptions. Split the cost.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+  <body>
+
+    <!-- Ambient glows -->
+    <div class="glow-wrap">
+      <div class="glow"></div>
+      <div class="glow2"></div>
+    </div>
+
+    <!-- ── Nav ─────────────────────────────────────────────── -->
+    <nav>
+      <div class="container">
+        <div class="nav-inner">
+          <div class="logo" onclick="showPage('home')">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" />
+              </svg>
+            </div>
+            <span class="logo-text">SplitShare</span>
+          </div>
+
+          <div class="nav-links">
+            <span class="nav-link" onclick="showPage('browse')">Browse</span>
+            <span class="nav-link" onclick="showPage('home')">How it works</span>
+            <span class="nav-link" onclick="showPage('dashboard')">Dashboard</span>
+          </div>
+
+          <div class="nav-actions">
+            <span class="btn-ghost" onclick="showPage('dashboard')">Sign in</span>
+            <button class="btn-primary" onclick="showPage('list')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              List a slot
+            </button>
+            <div class="avatar-sm" onclick="showPage('profile')">AJ</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- PAGE: HOME                                                        -->
+    <!-- ================================================================ -->
+    <div id="page-home" class="page active">
+      <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+          <div class="hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            <span>Join 38,000+ members saving monthly</span>
+          </div>
+          <h1 class="hero-title">
+            Share subscriptions.<br>
+            <span class="hero-gradient">Split the cost.</span>
+          </h1>
+          <p class="hero-sub">The trusted marketplace for sharing digital subscription slots. Stop paying full price —
+            find open spots on Netflix, Spotify, Adobe, and 200+ more.</p>
+          <div class="search-row">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input class="search-input" type="text" placeholder="Search Netflix, Spotify, Adobe…" />
+            </div>
+            <button class="btn-primary" onclick="showPage('browse')">
+              Find slots
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Stats strip -->
+          <div class="stat-strip">
+            <div class="stat-cell">
+              <div class="stat-value">38,000+</div>
+              <div class="stat-label">Active members</div>
+            </div>
+            <div class="stat-cell" style="border-left:1px solid var(--border2)">
+              <div class="stat-value">$1.4M</div>
+              <div class="stat-label">Saved collectively</div>
+            </div>
+            <div class="stat-cell" style="border-left:1px solid var(--border2)">
+              <div class="stat-value">200+</div>
+              <div class="stat-label">Platforms supported</div>
+            </div>
+            <div class="stat-cell" style="border-left:1px solid var(--border2)">
+              <div class="stat-value">4.9★</div>
+              <div class="stat-label">Average host rating</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category pills -->
+        <div class="pill-row mb-6">
+          <div class="pill active" onclick="filterCat(this,'Streaming')"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="15" rx="2" />
+              <path d="M17 2l-5 5-5-5" />
+            </svg>Streaming</div>
+          <div class="pill" onclick="filterCat(this,'Music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>Music</div>
+          <div class="pill" onclick="filterCat(this,'Creative')"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path
+                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </svg>Creative</div>
+          <div class="pill" onclick="filterCat(this,'Books')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+            </svg>Books</div>
+          <div class="pill" onclick="filterCat(this,'Fitness')"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>Fitness</div>
+          <div class="pill" onclick="filterCat(this,'Education')"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>Education</div>
+        </div>
+
+        <!-- Featured listings -->
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="section-title" style="font-size:1.6rem">Featured listings</h2>
+          <span class="text-sm primary" style="cursor:pointer;display:flex;align-items:center;gap:4px"
+            onclick="showPage('browse')">
+            View all
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+        <div class="listing-grid" id="home-listings">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- How it works -->
+        <section style="border-top:1px solid var(--border2); margin-top:80px; padding:80px 0">
+          <div class="section-label">How it works</div>
+          <h2 class="section-title mb-8" style="font-size:clamp(1.8rem,3.5vw,2.8rem);max-width:500px">Sharing
+            subscriptions has never been simpler</h2>
+          <div class="steps-grid">
+            <div>
+              <div class="step-num">01</div>
+              <div class="step-title">Browse listings</div>
+              <div class="step-body">Explore verified subscription slots from real users. Filter by category, price, or
+                platform.</div>
+            </div>
+            <div>
+              <div class="step-num">02</div>
+              <div class="step-title">Join a group</div>
+              <div class="step-body">Request access to a slot. The host receives a notification and approves your
+                request
+                within hours.</div>
+            </div>
+            <div>
+              <div class="step-num">03</div>
+              <div class="step-title">Save every month</div>
+              <div class="step-body">Pay your share monthly. Cancel anytime. No long-term commitments or hidden fees.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trust pillars -->
+        <section
+          style="border-top:1px solid var(--border2); background:rgba(15,12,42,.4); margin:0 -24px; padding:64px 24px">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg></div>
+              <div>
+                <div class="trust-title">Verified hosts</div>
+                <div class="trust-body">Every host is ID-verified and reviewed. Ratings are collected after every
+                  transaction.</div>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg></div>
+              <div>
+                <div class="trust-title">Save up to 80%</div>
+                <div class="trust-body">Members save an average of $67/month by splitting subscriptions across
+                  platforms.
+                </div>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
+                  <line x1="7" y1="7" x2="7.01" y2="7" />
+                </svg></div>
+              <div>
+                <div class="trust-title">No hidden fees</div>
+                <div class="trust-body">What you see is what you pay. We charge a flat 5% platform fee — that's it.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA banner -->
+        <section class="py-16">
+          <div class="cta-banner">
+            <div class="cta-glow"></div>
+            <div class="cta-inner">
+              <div class="cta-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <span>Free to join — no credit card required</span>
+              </div>
+              <div class="cta-title">Ready to start saving?</div>
+              <p class="cta-sub">Browse open subscription slots or list your own unused seats and earn back what you
+                spend.</p>
+              <div class="cta-btns">
+                <button class="btn-primary" onclick="showPage('browse')">Browse listings</button>
+                <button class="btn-outline" onclick="showPage('list')">List a subscription</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div><!-- /container -->
+    </div><!-- /home -->
+
+    <!-- ================================================================ -->
+    <!-- PAGE: BROWSE                                                      -->
+    <!-- ================================================================ -->
+    <div id="page-browse" class="page">
+      <div class="container" style="padding-top:36px;padding-bottom:60px">
+        <div class="mb-8">
+          <h1 class="section-title" style="font-size:2rem;margin-bottom:4px">Browse listings</h1>
+          <p class="text-sm muted" id="browse-count">8 slots available across 7 categories</p>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="browse-toolbar">
+          <div class="search-wrap-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input class="search-input-sm" id="browse-search" type="text" placeholder="Search services, plans…"
+              oninput="renderBrowse()" />
+          </div>
+          <select class="select-sort" id="browse-sort" onchange="renderBrowse()">
+            <option>Most popular</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Slots available</option>
+            <option>Best rated</option>
+          </select>
+        </div>
+
+        <div class="browse-layout">
+          <!-- Sidebar -->
+          <aside class="sidebar">
+            <div class="sidebar-section">
+              <div class="sidebar-heading">Category</div>
+              <div id="cat-sidebar">
+                <!-- injected -->
+              </div>
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-heading">Max price / mo</div>
+              <div class="range-row">
+                <span class="text-xs muted">$0</span>
+                <span class="mono accent" id="range-label">$20</span>
+              </div>
+              <input type="range" class="range-input" min="1" max="50" value="20" id="price-range"
+                oninput="document.getElementById('range-label').textContent='$'+this.value; renderBrowse()" />
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-heading">Host</div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div
+                  style="width:36px;height:20px;border-radius:99px;background:var(--primary);display:flex;align-items:center;padding:2px">
+                  <div style="width:16px;height:16px;border-radius:50%;background:#fff;margin-left:auto"></div>
+                </div>
+                <span class="text-sm muted">Verified only</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Grid -->
+          <div class="browse-main">
+            <div class="listing-grid" id="browse-listings"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE: LISTING DETAIL                                              -->
+    <!-- ================================================================ -->
+    <div id="page-detail" class="page">
+      <div class="container" style="padding-top:32px;padding-bottom:60px">
+        <div class="breadcrumb">
+          <span onclick="showPage('home')">← Back</span>
+          <span class="sep">›</span>
+          <span onclick="showPage('browse')">Browse</span>
+          <span class="sep">›</span>
+          <span class="current" id="detail-breadcrumb">Netflix</span>
+        </div>
+        <div class="detail-layout" id="detail-content">
+          <!-- injected by JS -->
+        </div>
+        <div style="margin-top:64px;padding-top:40px;border-top:1px solid var(--border2)">
+          <h2 class="section-title mb-6" style="font-size:1.4rem" id="related-heading">More Streaming listings</h2>
+          <div class="listing-grid" id="related-listings"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE: DASHBOARD                                                   -->
+    <!-- ================================================================ -->
+    <div id="page-dashboard" class="page">
+      <div class="container" style="padding-top:32px;padding-bottom:60px">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h1 class="section-title" style="font-size:1.8rem;margin-bottom:4px">Good morning, Alex</h1>
+            <p class="text-sm muted">Here's your subscription overview for July 2025.</p>
+          </div>
+          <button class="btn-primary" onclick="showPage('list')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            List a slot
+          </button>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-label">Monthly spend</span>
+              <div class="stat-card-icon" style="background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7c5cfc" stroke-width="2">
+                  <rect x="1" y="4" width="22" height="16" rx="2" />
+                  <line x1="1" y1="10" x2="23" y2="10" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-value">$23.47</div>
+            <div class="stat-card-sub">3 active subscriptions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-label">Monthly savings</span>
+              <div class="stat-card-icon" style="background:rgba(0,217,166,.12);border:1px solid rgba(0,217,166,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-value">$43.02</div>
+            <div class="stat-card-sub">vs. buying individually</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-label">Active slots</span>
+              <div class="stat-card-icon" style="background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7c5cfc" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-value">3</div>
+            <div class="stat-card-sub">across 3 services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-label">Host earnings</span>
+              <div class="stat-card-icon" style="background:rgba(0,217,166,.12);border:1px solid rgba(0,217,166,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                  <polyline points="7 17 17 7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-value">$14.96</div>
+            <div class="stat-card-sub">from your Duolingo listing</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar">
+          <div class="tab active" onclick="switchDashTab(this,'dash-overview')">Overview</div>
+          <div class="tab" onclick="switchDashTab(this,'dash-subs')">Subscriptions</div>
+          <div class="tab" onclick="switchDashTab(this,'dash-listings')">My Listings</div>
+          <div class="tab" onclick="switchDashTab(this,'dash-payments')">Payments</div>
+        </div>
+
+        <!-- Overview -->
+        <div class="tab-panel active" id="dash-overview">
+          <div class="grid-2">
+            <!-- Chart -->
+            <div class="chart-area">
+              <div class="chart-head">
+                <span class="chart-title">Monthly savings</span>
+                <span class="chart-sub">Last 6 months</span>
+              </div>
+              <svg class="chart-svg" viewBox="0 0 500 140" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7c5cfc" stop-opacity=".35" />
+                    <stop offset="100%" stop-color="#7c5cfc" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- data: Feb=9 Mar=9 Apr=22 May=22 Jun=36 Jul=36  max=40 -->
+                <path d="M0,108 L83,108 L166,108 L249,79.2 L332,79.2 L415,43.2 L498,43.2 L498,140 L0,140 Z"
+                  fill="url(#sg)" />
+                <polyline points="0,108 83,108 166,108 249,79.2 332,79.2 415,43.2 498,43.2" fill="none" stroke="#7c5cfc"
+                  stroke-width="2.5" />
+                <!-- x labels -->
+                <text x="0" y="132" font-size="10" fill="#8378b8" font-family="Plus Jakarta Sans,sans-serif">Feb</text>
+                <text x="78" y="132" font-size="10" fill="#8378b8" font-family="Plus Jakarta Sans,sans-serif">Mar</text>
+                <text x="161" y="132" font-size="10" fill="#8378b8"
+                  font-family="Plus Jakarta Sans,sans-serif">Apr</text>
+                <text x="244" y="132" font-size="10" fill="#8378b8"
+                  font-family="Plus Jakarta Sans,sans-serif">May</text>
+                <text x="327" y="132" font-size="10" fill="#8378b8"
+                  font-family="Plus Jakarta Sans,sans-serif">Jun</text>
+                <text x="412" y="132" font-size="10" fill="#8378b8"
+                  font-family="Plus Jakarta Sans,sans-serif">Jul</text>
+              </svg>
+              <div class="chart-footer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+                You've saved <strong style="color:var(--accent);margin:0 4px">$134</strong> total since joining in
+                February.
+              </div>
+            </div>
+            <!-- Activity -->
+            <div class="activity-card">
+              <div class="activity-title">Activity</div>
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(0,217,166,.12)"><svg viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg></div>
+                <div>
+                  <div class="activity-text">Adobe CC slot approved by Priya S.</div>
+                  <div class="activity-time">2h ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(124,92,252,.12)"><svg viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="#7c5cfc" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" />
+                    <line x1="1" y1="10" x2="23" y2="10" />
+                  </svg></div>
+                <div>
+                  <div class="activity-text">Payment processed — $8.48 for Netflix + Spotify</div>
+                  <div class="activity-time">Jul 1</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(245,158,11,.1)"><svg viewBox="0 0 24 24" width="13"
+                    height="13" fill="#f59e0b" stroke="#f59e0b" stroke-width="1">
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg></div>
+                <div>
+                  <div class="activity-text">You left a review for Kai R. (5★)</div>
+                  <div class="activity-time">Jun 30</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(131,120,184,.1)"><svg viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="#8378b8" stroke-width="2">
+                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 01-3.46 0" />
+                  </svg></div>
+                <div>
+                  <div class="activity-text">Slot request received for your Duolingo listing</div>
+                  <div class="activity-time">Jun 28</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(240,64,96,.1)"><svg viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="#f04060" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg></div>
+                <div>
+                  <div class="activity-text">Reminder: renew payment method before Jul 15</div>
+                  <div class="activity-time">Jun 25</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscriptions -->
+        <div class="tab-panel" id="dash-subs">
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-sm muted">3 active memberships</span>
+            <span class="text-sm primary" style="cursor:pointer" onclick="showPage('browse')">Browse more →</span>
+          </div>
+          <div class="sub-row">
+            <div class="sub-strip" style="background:#e50914"></div>
+            <div class="sub-inner">
+              <div class="sub-icon" style="background:rgba(229,9,20,.15);border:1.5px solid rgba(229,9,20,.3)"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="#e50914" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="15" rx="2" />
+                  <path d="M17 2l-5 5-5-5" />
+                </svg></div>
+              <div class="sub-info">
+                <div class="sub-name">Netflix <span class="sub-status status-active">Active</span></div>
+                <div class="sub-detail">Premium 4K · Hosted by Martina V.</div>
+              </div>
+              <div class="sub-price">
+                <div class="sub-amount">$4.99/mo</div>
+                <div class="sub-billing">⏱ Next: Jul 28, 2025</div>
+              </div>
+              <span class="view-link" onclick="openDetail(0)">View</span>
+            </div>
+          </div>
+          <div class="sub-row">
+            <div class="sub-strip" style="background:#1db954"></div>
+            <div class="sub-inner">
+              <div class="sub-icon" style="background:rgba(29,185,84,.12);border:1.5px solid rgba(29,185,84,.28)"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="#1db954" stroke-width="2">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg></div>
+              <div class="sub-info">
+                <div class="sub-name">Spotify <span class="sub-status status-active">Active</span></div>
+                <div class="sub-detail">Family Premium · Hosted by Kai R.</div>
+              </div>
+              <div class="sub-price">
+                <div class="sub-amount">$3.49/mo</div>
+                <div class="sub-billing">⏱ Next: Jul 15, 2025</div>
+              </div>
+              <span class="view-link" onclick="openDetail(1)">View</span>
+            </div>
+          </div>
+          <div class="sub-row">
+            <div class="sub-strip" style="background:#ff0000"></div>
+            <div class="sub-inner">
+              <div class="sub-icon" style="background:rgba(255,0,0,.1);border:1.5px solid rgba(255,0,0,.25)"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <path
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                </svg></div>
+              <div class="sub-info">
+                <div class="sub-name">Adobe CC <span class="sub-status status-pending">Pending</span></div>
+                <div class="sub-detail">All Apps · Hosted by Priya S.</div>
+              </div>
+              <div class="sub-price">
+                <div class="sub-amount">$14.99/mo</div>
+                <div class="sub-billing">⏱ Next: Aug 1, 2025</div>
+              </div>
+              <span class="view-link" onclick="openDetail(2)">View</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Listings -->
+        <div class="tab-panel" id="dash-listings">
+          <div class="my-listing-card">
+            <div class="sub-strip" style="background:#58cc02"></div>
+            <div class="my-listing-inner">
+              <div class="my-listing-head">
+                <div class="sub-icon" style="background:rgba(88,204,2,.12);border:1.5px solid rgba(88,204,2,.3)"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="#58cc02" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg></div>
+                <div class="flex-1">
+                  <div class="sub-name">Duolingo</div>
+                  <div class="sub-detail">Super Family</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="mono accent fw-700">+$14.96/mo</div>
+                  <div class="text-xs muted">earnings</div>
+                </div>
+              </div>
+              <div class="my-listing-stats">
+                <div class="my-stat">
+                  <div class="my-stat-val">2/3</div>
+                  <div class="my-stat-lbl">Slots filled</div>
+                </div>
+                <div class="my-stat">
+                  <div class="my-stat-val">$2.49</div>
+                  <div class="my-stat-lbl">Price/slot</div>
+                </div>
+                <div class="my-stat">
+                  <div class="my-stat-val" style="color:var(--accent)">Live</div>
+                  <div class="my-stat-lbl">Status</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="add-listing-btn" onclick="showPage('list')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add another listing
+          </button>
+        </div>
+
+        <!-- Payments -->
+        <div class="tab-panel" id="dash-payments">
+          <div class="card mb-6">
+            <div class="card-pad">
+              <div class="detail-title">Payment method</div>
+              <div
+                style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;border:1px solid var(--border2);background:rgba(255,255,255,.02);margin-bottom:14px">
+                <div
+                  style="width:40px;height:28px;border-radius:6px;background:rgba(124,92,252,.18);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--primary)">
+                  VISA</div>
+                <div class="flex-1">
+                  <div class="text-sm fw-600">Visa ending in 4821</div>
+                  <div class="text-xs muted">Expires 09/27</div>
+                </div>
+                <span
+                  style="font-size:.65rem;padding:2px 8px;border-radius:99px;background:rgba(0,217,166,.12);color:var(--accent);border:1px solid rgba(0,217,166,.25)">Default</span>
+              </div>
+              <span class="text-sm primary" style="cursor:pointer">+ Add payment method</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-pad">
+              <div class="detail-title">Recent payments</div>
+              <div class="payment-row">
+                <div>
+                  <div class="payment-desc">Netflix + Spotify (2 subscriptions)</div>
+                  <div class="payment-date">Jul 1, 2025</div>
+                </div>
+                <div class="payment-amount amount-out">−$8.48</div>
+              </div>
+              <div class="payment-row">
+                <div>
+                  <div class="payment-desc">Netflix + Spotify (2 subscriptions)</div>
+                  <div class="payment-date">Jun 1, 2025</div>
+                </div>
+                <div class="payment-amount amount-out">−$8.48</div>
+              </div>
+              <div class="payment-row">
+                <div>
+                  <div class="payment-desc">Duolingo host payout</div>
+                  <div class="payment-date">Jun 1, 2025</div>
+                </div>
+                <div class="payment-amount amount-in">+$14.96</div>
+              </div>
+              <div class="payment-row">
+                <div>
+                  <div class="payment-desc">Netflix (1 subscription)</div>
+                  <div class="payment-date">May 1, 2025</div>
+                </div>
+                <div class="payment-amount amount-out">−$4.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE: LIST A SLOT                                                 -->
+    <!-- ================================================================ -->
+    <div id="page-list" class="page">
+      <div class="container">
+        <div class="wizard-container">
+          <div style="margin-bottom:8px">
+            <span class="text-sm muted" style="cursor:pointer" onclick="showPage('dashboard')">← Back to
+              dashboard</span>
+          </div>
+          <h1 class="section-title" style="font-size:1.8rem;margin-bottom:6px">List a subscription slot</h1>
+          <p class="text-sm muted mb-8">Share your unused subscription seats and earn back what you spend.</p>
+
+          <!-- Step indicators -->
+          <div class="wizard-steps" id="wizard-steps">
+            <div class="ws-item">
+              <div class="ws-num ws-active" id="ws0">1</div><span class="ws-label ws-active-label"
+                id="wl0">Service</span>
+            </div>
+            <div class="ws-connector" id="wc0" style="background:rgba(255,255,255,.08)"></div>
+            <div class="ws-item">
+              <div class="ws-num ws-todo" id="ws1">2</div><span class="ws-label" id="wl1">Details</span>
+            </div>
+            <div class="ws-connector" id="wc1" style="background:rgba(255,255,255,.08)"></div>
+            <div class="ws-item">
+              <div class="ws-num ws-todo" id="ws2">3</div><span class="ws-label" id="wl2">Pricing</span>
+            </div>
+            <div class="ws-connector" id="wc2" style="background:rgba(255,255,255,.08)"></div>
+            <div class="ws-item">
+              <div class="ws-num ws-todo" id="ws3">4</div><span class="ws-label" id="wl3">Review</span>
+            </div>
+          </div>
+
+          <!-- Step 0: Service -->
+          <div class="step-content active" id="step0">
+            <h2 class="fw-600 mb-6" style="color:var(--fg)">Which service are you sharing?</h2>
+            <div class="service-grid" id="service-grid">
+              <!-- injected -->
+            </div>
+          </div>
+
+          <!-- Step 1: Details -->
+          <div class="step-content" id="step1">
+            <h2 class="fw-600 mb-6" style="color:var(--fg)">Plan and slot details</h2>
+            <label class="form-label">Plan</label>
+            <div class="plan-grid mb-8" id="plan-grid"><!-- injected --></div>
+            <div class="grid-2 mb-6">
+              <div>
+                <label class="form-label">Total plan slots</label>
+                <div class="counter-row">
+                  <button class="counter-btn" onclick="changeCount('totalSlots',-1)">−</button>
+                  <span class="counter-val" id="val-totalSlots">4</span>
+                  <button class="counter-btn" onclick="changeCount('totalSlots',1)">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Slots to offer</label>
+                <div class="counter-row">
+                  <button class="counter-btn" onclick="changeCount('openSlots',-1)">−</button>
+                  <span class="counter-val" id="val-openSlots">2</span>
+                  <button class="counter-btn" onclick="changeCount('openSlots',1)">+</button>
+                </div>
+              </div>
+            </div>
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" rows="4" placeholder="Describe what members will get, setup notes, etc."
+              id="listing-desc"></textarea>
+          </div>
+
+          <!-- Step 2: Pricing -->
+          <div class="step-content" id="step2">
+            <h2 class="fw-600" style="color:var(--fg);margin-bottom:6px">Set your price per slot</h2>
+            <p class="text-sm muted mb-8">SplitShare takes a 5% platform fee from each payment.</p>
+            <label class="form-label">Price per slot / month (USD)</label>
+            <div class="price-input-wrap mb-4">
+              <span class="price-prefix">$</span>
+              <input class="price-input" type="number" min="0.5" step="0.5" placeholder="0.00" id="slot-price"
+                oninput="updateEarnings()" />
+            </div>
+            <div class="earnings-box" id="earnings-box" style="display:none">
+              <div class="sidebar-heading" style="margin-bottom:12px">Earnings estimate</div>
+              <div class="earnings-row"><span class="lbl">Per slot / month</span><span class="val" id="e1">—</span>
+              </div>
+              <div class="earnings-row"><span class="lbl">Platform fee (5%)</span><span class="val" id="e2">—</span>
+              </div>
+              <div class="earnings-row highlight"><span class="lbl">Your earnings / slot</span><span class="val"
+                  id="e3">—</span></div>
+              <div class="earnings-row highlight"><span class="lbl">Total (2 slots)</span><span class="val"
+                  id="e4">—</span></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Review -->
+          <div class="step-content" id="step3">
+            <h2 class="fw-600 mb-6" style="color:var(--fg)">Review your listing</h2>
+            <div class="card mb-6" id="review-card"><!-- injected --></div>
+            <div
+              style="display:flex;gap:12px;padding:20px;border-radius:var(--r);border:1px solid var(--border2);background:rgba(255,255,255,.02)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00d9a6" stroke-width="2"
+                style="flex-shrink:0;margin-top:2px">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <div>
+                <div class="text-sm fw-600 mb-4" style="color:var(--fg)">Host agreement</div>
+                <p class="text-sm muted" style="line-height:1.6">By publishing this listing, you confirm you're
+                  authorized
+                  to share this slot and agree to SplitShare's hosting terms.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nav buttons -->
+          <div class="wizard-nav">
+            <button class="btn-back" id="btn-back" onclick="wizardBack()" disabled>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              Back
+            </button>
+            <button class="btn-next" id="btn-next" onclick="wizardNext()">
+              Continue
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE: PROFILE                                                     -->
+    <!-- ================================================================ -->
+    <div id="page-profile" class="page">
+      <div class="container" style="padding-top:32px;padding-bottom:60px">
+
+        <!-- Profile header card -->
+        <div class="profile-header mb-6">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <div class="profile-top">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar">AJ</div>
+              </div>
+              <button class="edit-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+                Edit profile
+              </button>
+            </div>
+            <div class="profile-info"
+              style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+              <div>
+                <div class="profile-name-row">
+                  <span class="profile-name">Alex Johnson</span>
+                  <span class="verified-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg></span>
+                </div>
+                <div class="profile-handle">@alexj · Member since March 2023</div>
+                <p class="profile-bio">Digital nomad, software engineer. Been using SplitShare to save on subscriptions
+                  since 2023. Happy to share and happy to host.</p>
+                <div class="profile-socials">
+                  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                    </svg></a>
+                  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                    </svg></a>
+                  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                    </svg></a>
+                </div>
+              </div>
+              <div class="profile-stats-col">
+                <div class="profile-stat">
+                  <div class="profile-stat-val" style="color:#f59e0b">4.8★</div>
+                  <div class="profile-stat-lbl">Host rating</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-val" style="color:var(--primary)">12</div>
+                  <div class="profile-stat-lbl">Reviews</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-val" style="color:var(--accent)">$14.96</div>
+                  <div class="profile-stat-lbl">Earned/mo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile tabs -->
+        <div class="tab-bar mb-6">
+          <div class="tab active" onclick="switchProfileTab(this,'ptab-about')">About</div>
+          <div class="tab" onclick="switchProfileTab(this,'ptab-listings')">Listings</div>
+          <div class="tab" onclick="switchProfileTab(this,'ptab-reviews')">Reviews</div>
+        </div>
+
+        <!-- About -->
+        <div class="tab-panel active" id="ptab-about">
+          <div class="profile-main">
+            <div class="profile-section">
+              <div class="detail-title">Activity summary</div>
+              <div class="activity-row">
+                <div class="act-icon" style="background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.18)"><svg
+                    viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#7c5cfc" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                  </svg></div>
+                <div>
+                  <div class="act-lbl">Active memberships</div>
+                  <div class="act-val">3 subscriptions</div>
+                </div>
+              </div>
+              <div class="activity-row">
+                <div class="act-icon" style="background:rgba(0,217,166,.1);border:1px solid rgba(0,217,166,.18)"><svg
+                    viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    <polyline points="17 6 23 6 23 12" />
+                  </svg></div>
+                <div>
+                  <div class="act-lbl">Total saved</div>
+                  <div class="act-val">$134 since Feb 2023</div>
+                </div>
+              </div>
+              <div class="activity-row">
+                <div class="act-icon" style="background:rgba(0,217,166,.1);border:1px solid rgba(0,217,166,.18)"><svg
+                    viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <polyline points="7 17 17 7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg></div>
+                <div>
+                  <div class="act-lbl">Hosting earnings</div>
+                  <div class="act-val">$89.76 all time</div>
+                </div>
+              </div>
+              <div class="activity-row">
+                <div class="act-icon" style="background:rgba(0,217,166,.1);border:1px solid rgba(0,217,166,.18)"><svg
+                    viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg></div>
+                <div>
+                  <div class="act-lbl">Verification</div>
+                  <div class="act-val">ID + email verified</div>
+                </div>
+              </div>
+            </div>
+            <div class="profile-section">
+              <div class="detail-title">Trust &amp; verification</div>
+              <div class="verify-grid">
+                <div class="verify-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <div>
+                    <div class="verify-lbl">Email</div>
+                    <div class="verify-status" style="color:var(--accent)">Verified</div>
+                  </div>
+                </div>
+                <div class="verify-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <div>
+                    <div class="verify-lbl">Phone</div>
+                    <div class="verify-status" style="color:var(--accent)">Verified</div>
+                  </div>
+                </div>
+                <div class="verify-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <div>
+                    <div class="verify-lbl">Government ID</div>
+                    <div class="verify-status" style="color:var(--accent)">Verified</div>
+                  </div>
+                </div>
+                <div class="verify-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00d9a6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <div>
+                    <div class="verify-lbl">Payment method</div>
+                    <div class="verify-status" style="color:var(--accent)">Verified</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listings -->
+        <div class="tab-panel" id="ptab-listings">
+          <div class="my-listing-card">
+            <div class="sub-strip" style="background:#58cc02"></div>
+            <div class="my-listing-inner">
+              <div class="my-listing-head">
+                <div class="sub-icon" style="background:rgba(88,204,2,.12);border:1.5px solid rgba(88,204,2,.3)"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="#58cc02" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg></div>
+                <div class="flex-1">
+                  <div class="sub-name">Duolingo</div>
+                  <div class="sub-detail">Super Family</div>
+                </div>
+                <span class="view-link" onclick="openDetail(6)">View listing</span>
+              </div>
+              <div class="my-listing-stats">
+                <div class="my-stat">
+                  <div class="my-stat-val">2/3</div>
+                  <div class="my-stat-lbl">Slots filled</div>
+                </div>
+                <div class="my-stat">
+                  <div class="my-stat-val">$2.49/mo</div>
+                  <div class="my-stat-lbl">Price / slot</div>
+                </div>
+                <div class="my-stat">
+                  <div class="my-stat-val">4.8★ (12)</div>
+                  <div class="my-stat-lbl">Rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="add-listing-btn" onclick="showPage('list')">+ Add another listing</button>
+        </div>
+
+        <!-- Reviews -->
+        <div class="tab-panel" id="ptab-reviews">
+          <div class="grid-2">
+            <div>
+              <h3 class="fw-600 mb-6" style="color:var(--fg)">Reviews as a host</h3>
+              <div class="review-card">
+                <div class="review-item" style="margin-bottom:0">
+                  <div class="review-avatar">CF</div>
+                  <div class="flex-1">
+                    <div style="display:flex;justify-content:space-between">
+                      <span class="review-name">Cleo F.</span><span class="review-date">Jun 2025</span>
+                    </div>
+                    <div class="star-row">⭐⭐⭐⭐⭐</div>
+                    <p class="review-body">Alex is a great host — replied instantly and set everything up perfectly.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="review-card">
+                <div class="review-item" style="margin-bottom:0">
+                  <div class="review-avatar">RD</div>
+                  <div class="flex-1">
+                    <div style="display:flex;justify-content:space-between">
+                      <span class="review-name">Rohan D.</span><span class="review-date">May 2025</span>
+                    </div>
+                    <div class="star-row">⭐⭐⭐⭐⭐</div>
+                    <p class="review-body">Smooth process, no issues at all. Highly recommend.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="review-card">
+                <div class="review-item" style="margin-bottom:0">
+                  <div class="review-avatar">YM</div>
+                  <div class="flex-1">
+                    <div style="display:flex;justify-content:space-between">
+                      <span class="review-name">Yuki M.</span><span class="review-date">Apr 2025</span>
+                    </div>
+                    <div class="star-row">⭐⭐⭐⭐</div>
+                    <p class="review-body">Good experience. Slot is working well, will keep renewing.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="fw-600 mb-6" style="color:var(--fg)">Reviews as a member</h3>
+              <div class="review-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                  <div>
+                    <div class="text-sm fw-600" style="color:var(--fg)">Netflix</div>
+                    <div class="text-xs muted">Hosted by Martina V.</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="star-row">⭐⭐⭐⭐⭐</div>
+                    <div class="review-date" style="margin-top:4px">Jun 2025</div>
+                  </div>
+                </div>
+                <p class="review-body" style="margin-top:0">Excellent host. Always responsive and plan works perfectly.
+                </p>
+              </div>
+              <div class="review-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                  <div>
+                    <div class="text-sm fw-600" style="color:var(--fg)">Spotify</div>
+                    <div class="text-xs muted">Hosted by Kai R.</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="star-row">⭐⭐⭐⭐⭐</div>
+                    <div class="review-date" style="margin-top:4px">May 2025</div>
+                  </div>
+                </div>
+                <p class="review-body" style="margin-top:0">Zero issues, great value. Highly recommended.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Footer ───────────────────────────────────────────── -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="logo" onclick="showPage('home')">
+            <div class="logo-icon" style="width:24px;height:24px;border-radius:6px">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="white" stroke-width="2.5">
+                <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" />
+              </svg>
+            </div>
+            <span class="logo-text" style="font-size:.95rem;opacity:.7">SplitShare</span>
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a><a href="#">Blog</a>
+          </div>
+          <span class="footer-copy">© 2025 SplitShare Inc.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT                                                         -->
+    <!-- ================================================================ -->
+    <script>
+      /* ── Data ─────────────────────────────────────────────── */
+      const LISTINGS = [
+        { id: 0, service: 'Netflix', plan: 'Premium 4K', slots: 2, totalSlots: 4, price: 4.99, orig: 22.99, host: 'Martina V.', av: 'MV', joined: 'March 2023', verified: true, rating: 4.9, reviews: 134, cat: 'Streaming', color: '#e50914', badge: 'Popular', features: ['4K Ultra HD', 'HDR', 'Dolby Audio', '4 screens'], desc: "Premium 4K plan with all features unlocked. I've been sharing this slot for over a year with zero issues. Instant setup — you'll get a separate Netflix profile and full access within minutes of joining.", req: ['PayPal or card', '18+ years old'], resp: '< 1 hour' },
+        { id: 1, service: 'Spotify', plan: 'Family Premium', slots: 3, totalSlots: 6, price: 3.49, orig: 16.99, host: 'Kai R.', av: 'KR', joined: 'January 2024', verified: true, rating: 4.8, reviews: 89, cat: 'Music', color: '#1db954', badge: 'Hot', features: ['Offline Downloads', 'No Ads', 'HiFi Audio', 'Lyrics'], desc: "Spotify Family plan with room for 3 more members. You get your own account under my family group. Works in any country. HiFi audio included.", req: ['Same country as host', 'Spotify account'], resp: '< 2 hours' },
+        { id: 2, service: 'Adobe CC', plan: 'All Apps', slots: 1, totalSlots: 2, price: 14.99, orig: 54.99, host: 'Priya S.', av: 'PS', joined: 'August 2022', verified: true, rating: 4.7, reviews: 52, cat: 'Creative', color: '#ff0000', badge: null, features: ['100+ Apps', '100GB Cloud', 'Adobe Fonts', 'Behance Pro'], desc: "Full Adobe Creative Cloud All Apps license. Access Photoshop, Illustrator, Premiere Pro, After Effects, and everything else. Includes 100GB of cloud storage and Adobe Fonts.", req: ['Adobe account required', 'Professional use OK'], resp: '< 4 hours' },
+        { id: 3, service: 'YouTube Premium', plan: 'Family', slots: 4, totalSlots: 5, price: 3.79, orig: 22.99, host: 'Theo B.', av: 'TB', joined: 'June 2023', verified: false, rating: 4.6, reviews: 203, cat: 'Streaming', color: '#ff0000', badge: 'New', features: ['Ad-Free', 'YouTube Music', 'Offline Videos', 'Background Play'], desc: "YouTube Premium Family plan. No more ads on any video, download for offline watching, and YouTube Music Premium included. Background play works on mobile.", req: ['Google account', 'Same region as host'], resp: '< 3 hours' },
+        { id: 4, service: 'Audible', plan: 'Premium Plus', slots: 2, totalSlots: 3, price: 6.99, orig: 14.95, host: 'Lena M.', av: 'LM', joined: 'November 2022', verified: true, rating: 4.9, reviews: 67, cat: 'Books', color: '#f1a200', badge: null, features: ['1 Credit/Month', 'Whispersync', 'Audible Originals', 'Unlimited Plus'], desc: "Audible Premium Plus with 1 monthly credit included. Plus you get access to the entire Plus catalog for free. Whispersync keeps your place across devices.", req: ['Amazon account', 'US or UK region'], resp: '< 6 hours' },
+        { id: 5, service: 'Peloton', plan: 'App+ Membership', slots: 2, totalSlots: 3, price: 8.49, orig: 24.00, host: 'Sam J.', av: 'SJ', joined: 'April 2024', verified: true, rating: 4.5, reviews: 31, cat: 'Fitness', color: '#c1112f', badge: null, features: ['All Classes', 'Live & On-Demand', 'Offline Mode', 'Scenic Routes'], desc: "Peloton App+ gives you access to the full class library — cycling, running, strength, yoga, meditation. No Peloton hardware needed. Works on any device.", req: ['Peloton account'], resp: '< 12 hours' },
+        { id: 6, service: 'Duolingo', plan: 'Super Family', slots: 3, totalSlots: 6, price: 2.49, orig: 9.99, host: 'Fatima O.', av: 'FO', joined: 'February 2024', verified: true, rating: 4.8, reviews: 44, cat: 'Education', color: '#58cc02', badge: 'Popular', features: ['No Ads', 'Unlimited Hearts', '40+ Languages', 'Offline Mode'], desc: "Duolingo Super Family plan. Learn any language without interruptions. Unlimited hearts mean you never get blocked mid-lesson. Great for students and travelers.", req: ['Duolingo account'], resp: '< 2 hours' },
+        { id: 7, service: 'Notion', plan: 'Plus (Team)', slots: 5, totalSlots: 10, price: 4.49, orig: 16.00, host: 'Diego R.', av: 'DR', joined: 'October 2023', verified: true, rating: 4.7, reviews: 78, cat: 'Productivity', color: '#a78bfa', badge: null, features: ['Unlimited Blocks', 'Unlimited Uploads', '30-Day History', 'API Access'], desc: "Notion Plus team plan with 5 open seats. You get your own workspace with unlimited blocks, file uploads, and 30 days of version history. API access included.", req: ['Notion account', 'Business use OK'], resp: '< 1 hour' },
+      ];
+
+      const SERVICES_LIST = [
+        { name: 'Netflix', color: '#e50914', cat: 'Streaming' },
+        { name: 'Spotify', color: '#1db954', cat: 'Music' },
+        { name: 'Adobe CC', color: '#ff0000', cat: 'Creative' },
+        { name: 'YouTube Premium', color: '#ff0000', cat: 'Streaming' },
+        { name: 'Apple TV+', color: '#555', cat: 'Streaming' },
+        { name: 'Duolingo', color: '#58cc02', cat: 'Education' },
+        { name: 'Notion', color: '#a78bfa', cat: 'Productivity' },
+        { name: 'Audible', color: '#f1a200', cat: 'Books' },
+        { name: 'Other', color: '#7c5cfc', cat: 'Other' },
+      ];
+
+      const PLANS_MAP = {
+        'Netflix': ['Standard with Ads', 'Standard', 'Premium 4K'],
+        'Spotify': ['Individual', 'Duo', 'Family Premium'],
+        'Adobe CC': ['Photography', 'Single App', 'All Apps'],
+        'YouTube Premium': ['Individual', 'Family'],
+        'Apple TV+': ['Individual', 'Family'],
+        'Duolingo': ['Super', 'Super Family'],
+        'Notion': ['Plus', 'Business'],
+        'Audible': ['Plus', 'Premium Plus'],
+        'Other': ['Basic', 'Standard', 'Premium', 'Family'],
+      };
+
+      const CATS = ['All', 'Streaming', 'Music', 'Creative', 'Books', 'Fitness', 'Education', 'Productivity'];
+
+      /* ── Page routing ─────────────────────────────────────── */
+      function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      /* ── Star helper ──────────────────────────────────────── */
+      function stars(r) {
+        let s = '';
+        for (let i = 1; i <= 5; i++) s += `<svg class="star" viewBox="0 0 24 24" fill="${i <= Math.round(r) ? '#f59e0b' : 'none'}" stroke="${i <= Math.round(r) ? '#f59e0b' : 'rgba(255,255,255,.18)'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        return s;
+      }
+
+      /* ── Listing card HTML ────────────────────────────────── */
+      function cardHTML(l, clickFn) {
+        const pct = Math.round(((l.totalSlots - l.slots) / l.totalSlots) * 100);
+        const badgeStyle = l.badge === 'Popular' ? 'background:rgba(124,92,252,.9);color:#fff'
+          : l.badge === 'Hot' ? 'background:rgba(240,64,96,.9);color:#fff'
+            : 'background:rgba(0,217,166,.9);color:#07051a';
+        return `
+  <div class="listing-card" onclick="${clickFn}">
+    ${l.badge ? `<div class="badge" style="${badgeStyle}">${l.badge}</div>` : ''}
+    <div class="card-strip" style="background:${l.color}"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="service-icon-wrap">
+          <div class="service-icon" style="background:${l.color}18;border:1px solid ${l.color}40">
+            <svg viewBox="0 0 24 24" fill="none" stroke="${l.color}" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+          </div>
+          <div><div class="service-name">${l.service}</div><div class="service-plan">${l.plan}</div></div>
+        </div>
+        <div class="card-price">
+          <div class="price-main">$${l.price.toFixed(2)}<span style="font-size:.7rem;font-weight:400;color:var(--muted)">/mo</span></div>
+          <div class="price-orig">$${l.orig.toFixed(2)}</div>
+        </div>
+      </div>
+      <div class="tag-row">${l.features.slice(0, 3).map(f => `<span class="tag">${f}</span>`).join('')}</div>
+      <div class="slot-bar-wrap">
+        <div class="slot-meta">
+          <span class="muted" style="font-size:.68rem">👥 ${l.totalSlots - l.slots} of ${l.totalSlots} filled</span>
+          <span class="accent" style="font-size:.68rem">${l.slots} left</span>
+        </div>
+        <div class="slot-bar-bg"><div class="slot-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <hr class="card-divider">
+      <div class="card-footer-row">
+        <div class="host-row">
+          <div class="host-avatar">${l.av}</div>
+          <div>
+            <div class="host-name">${l.host}</div>
+            <div class="star-row">${stars(l.rating)}<span class="review-count">(${l.reviews})</span></div>
+          </div>
+        </div>
+        <div class="join-btn">Join</div>
+      </div>
+    </div>
+  </div>`;
+      }
+
+      /* ── Home ─────────────────────────────────────────────── */
+      function renderHome(cat) {
+        const list = cat && cat !== 'All' ? LISTINGS.filter(l => l.cat === cat) : LISTINGS.slice(0, 6);
+        document.getElementById('home-listings').innerHTML = list.map(l => cardHTML(l, `openDetail(${l.id})`)).join('');
+      }
+      renderHome();
+
+      function filterCat(el, cat) {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        renderHome(cat);
+      }
+
+      /* ── Browse ───────────────────────────────────────────── */
+      let browseActiveCat = 'All';
+
+      function buildCatSidebar() {
+        const el = document.getElementById('cat-sidebar');
+        el.innerHTML = CATS.map(c => `
+    <div class="sidebar-item ${c === browseActiveCat ? 'active' : ''}" onclick="setBrowseCat('${c}',this)">
+      ${c}
+      ${c === browseActiveCat ? '<div class="dot"></div>' : ''}
+    </div>`).join('');
+      }
+      buildCatSidebar();
+
+      function setBrowseCat(cat, el) {
+        browseActiveCat = cat;
+        buildCatSidebar();
+        renderBrowse();
+      }
+
+      function renderBrowse() {
+        const q = document.getElementById('browse-search').value.toLowerCase();
+        const maxP = Number(document.getElementById('price-range').value);
+        const sort = document.getElementById('browse-sort').value;
+
+        let list = LISTINGS.filter(l => {
+          const matchCat = browseActiveCat === 'All' || l.cat === browseActiveCat;
+          const matchQ = l.service.toLowerCase().includes(q) || l.plan.toLowerCase().includes(q);
+          return matchCat && matchQ && l.price <= maxP;
+        });
+
+        if (sort === 'Price: Low to High') list.sort((a, b) => a.price - b.price);
+        else if (sort === 'Price: High to Low') list.sort((a, b) => b.price - a.price);
+        else if (sort === 'Slots available') list.sort((a, b) => b.slots - a.slots);
+        else if (sort === 'Best rated') list.sort((a, b) => b.rating - a.rating);
+        else list.sort((a, b) => b.reviews - a.reviews);
+
+        document.getElementById('browse-listings').innerHTML = list.length
+          ? list.map(l => cardHTML(l, `openDetail(${l.id})`)).join('')
+          : '<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:var(--muted)"><div style="font-size:2rem;margin-bottom:12px;opacity:.2">🔍</div><p>No listings match your search.</p></div>';
+
+        document.getElementById('browse-count').textContent = `${list.length} slot${list.length !== 1 ? 's' : ''} available`;
+      }
+      renderBrowse();
+
+      /* ── Detail ───────────────────────────────────────────── */
+      let requested = {};
+      function openDetail(id) {
+        const l = LISTINGS[id];
+        if (!l) return;
+        document.getElementById('detail-breadcrumb').textContent = l.service;
+        document.getElementById('related-heading').textContent = `More ${l.cat} listings`;
+
+        const pct = Math.round(((l.totalSlots - l.slots) / l.totalSlots) * 100);
+        const savings = Math.round(((l.orig - l.price) / l.orig) * 100);
+        const slots = Array.from({ length: l.totalSlots }, (_, i) =>
+          `<div class="slot-chip ${i < l.totalSlots - l.slots ? 'slot-taken' : 'slot-open'}">${i < l.totalSlots - l.slots ? 'Taken' : 'Open'}</div>`).join('');
+
+        document.getElementById('detail-content').innerHTML = `
+    <div>
+      <div class="card detail-section">
+        <div class="card-strip" style="background:${l.color};height:6px"></div>
+        <div class="card-pad" style="padding:28px">
+          <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div class="service-icon" style="width:56px;height:56px;border-radius:14px;background:${l.color}18;border:1.5px solid ${l.color}40">
+              <svg viewBox="0 0 24 24" fill="none" stroke="${l.color}" stroke-width="2" style="width:24px;height:24px"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+                <h1 class="serif" style="font-size:1.6rem;font-weight:600">${l.service}</h1>
+                ${l.badge ? `<span class="badge" style="position:static;${l.badge === 'Popular' ? 'background:rgba(124,92,252,.9);color:#fff' : l.badge === 'Hot' ? 'background:rgba(240,64,96,.9);color:#fff' : 'background:rgba(0,217,166,.9);color:#07051a'}">${l.badge}</span>` : ''}
+              </div>
+              <div class="muted" style="margin-bottom:8px">${l.plan}</div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div class="star-row">${stars(l.rating)}<span style="font-size:.875rem;color:rgba(237,233,255,.7);margin-left:6px">${l.rating}</span></div>
+                <span class="muted">·</span>
+                <span class="text-sm muted">${l.reviews} reviews</span>
+                <span class="muted">·</span>
+                <span class="text-sm muted">${l.cat}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card detail-section"><div class="card-pad">
+        <div class="detail-title">About this listing</div>
+        <p class="text-sm muted" style="line-height:1.8">${l.desc}</p>
+      </div></div>
+
+      <div class="card detail-section"><div class="card-pad">
+        <div class="detail-title">What's included</div>
+        <div class="feature-grid">
+          ${l.features.map(f => `<div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>${f}</span></div>`).join('')}
+        </div>
+      </div></div>
+
+      <div class="card detail-section"><div class="card-pad">
+        <div class="detail-title">Slot availability</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <span class="text-sm muted">👥 ${l.totalSlots - l.slots} of ${l.totalSlots} slots filled</span>
+          <span class="text-sm accent">${l.slots} open</span>
+        </div>
+        <div class="slot-bar-bg" style="height:8px"><div class="slot-bar-fill" style="width:${pct}%"></div></div>
+        <div class="slot-map">${slots}</div>
+      </div></div>
+
+      <div class="card detail-section"><div class="card-pad">
+        <div class="detail-title">Requirements</div>
+        ${l.req.map(r => `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:6px;height:6px;border-radius:50%;background:var(--muted);flex-shrink:0"></div><span class="text-sm muted">${r}</span></div>`).join('')}
+      </div></div>
+
+      <div class="card detail-section"><div class="card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div class="detail-title" style="margin:0">Reviews</div>
+          <span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="fw-600">${l.rating}</span><span class="muted text-sm">(${l.reviews})</span></span>
+        </div>
+        ${[{ n: 'Aleksei P.', av: 'AP', r: 5, d: 'Jun 2025', t: "Super smooth setup, host replied within 20 minutes. Been using for 3 months with zero issues." },
+          { n: 'Nour H.', av: 'NH', r: 5, d: 'May 2025', t: "Exactly as described. Great value, highly recommend this host." },
+          { n: 'James T.', av: 'JT', r: 4, d: 'Apr 2025', t: "Works perfectly, had one small hiccup but host sorted it the same day." }].map(rv => `
+          <div class="review-item">
+            <div class="review-avatar">${rv.av}</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span class="review-name">${rv.n}</span><span class="review-date">${rv.d}</span>
+              </div>
+              <div class="star-row">${stars(rv.r)}</div>
+              <p class="review-body">${rv.t}</p>
+            </div>
+          </div>`).join('')}
+      </div></div>
+    </div>
+
+    <div>
+      <div class="booking-card">
+        <div class="booking-strip"></div>
+        <div class="booking-body">
+          <div class="booking-price">$${l.price.toFixed(2)}<span class="booking-price-mo"> /month</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;margin-bottom:20px">
+            <span class="booking-orig">$${l.orig.toFixed(2)}</span>
+            <span class="savings-badge">Save ${savings}%</span>
+          </div>
+          <div class="booking-meta">
+            <div class="booking-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>${l.verified ? 'Verified host' : 'Community-rated host'}</div>
+            <div class="booking-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Responds ${l.resp}</div>
+            <div class="booking-meta-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>${l.slots} slot${l.slots !== 1 ? 's' : ''} remaining</div>
+          </div>
+          <button class="btn-book ${requested[id] ? 'requested' : ''}" id="book-btn-${id}" onclick="requestJoin(${id})">
+            ${requested[id] ? '✓ Request sent' : 'Request to join'}
+          </button>
+          <button class="btn-share-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            Share listing
+          </button>
+          <p class="booking-note">No charge until the host accepts. Cancel anytime.</p>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="host-card">
+          <div class="host-card-heading">Hosted by</div>
+          <div class="host-card-row">
+            <div class="host-card-avatar">${l.av}</div>
+            <div>
+              <div class="fw-600" style="color:var(--fg)">${l.host}</div>
+              <div class="text-xs muted">Member since ${l.joined}</div>
+            </div>
+            ${l.verified ? `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00d9a6" stroke-width="2" style="margin-left:auto"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>` : ''}
+          </div>
+          <div class="host-stat-grid">
+            <div class="host-stat"><div class="host-stat-val">${l.rating}★</div><div class="host-stat-lbl">Rating</div></div>
+            <div class="host-stat"><div class="host-stat-val">${l.reviews}</div><div class="host-stat-lbl">Reviews</div></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+        const related = LISTINGS.filter(x => x.id !== id && x.cat === l.cat).slice(0, 3);
+        document.getElementById('related-listings').innerHTML = related.map(r => cardHTML(r, `openDetail(${r.id})`)).join('');
+
+        showPage('detail');
+      }
+
+      function requestJoin(id) {
+        requested[id] = true;
+        const btn = document.getElementById('book-btn-' + id);
+        if (btn) { btn.textContent = '✓ Request sent'; btn.classList.add('requested'); }
+      }
+
+      /* ── Dashboard tabs ───────────────────────────────────── */
+      function switchDashTab(el, panelId) {
+        document.querySelectorAll('#page-dashboard .tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#page-dashboard .tab-panel').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById(panelId).classList.add('active');
+      }
+
+      /* ── Profile tabs ─────────────────────────────────────── */
+      function switchProfileTab(el, panelId) {
+        document.querySelectorAll('#page-profile .tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#page-profile .tab-panel').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById(panelId).classList.add('active');
+      }
+
+      /* ── Wizard ───────────────────────────────────────────── */
+      let wizardStep = 0;
+      let selectedService = '';
+      let selectedPlan = '';
+      let totalSlots = 4;
+      let openSlots = 2;
+
+      function buildServiceGrid() {
+        document.getElementById('service-grid').innerHTML = SERVICES_LIST.map(s => `
+    <div class="service-tile ${selectedService === s.name ? 'selected' : ''}" onclick="selectService('${s.name}',this)"
+      style="${selectedService === s.name ? `border-color:${s.color}70;background:${s.color}10` : ''}">
+      <div class="service-tile-icon" style="background:${s.color}18;border:1px solid ${s.color}30">
+        <svg viewBox="0 0 24 24" fill="none" stroke="${s.color}" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+      </div>
+      <span class="service-tile-name">${s.name}</span>
+      ${selectedService === s.name ? '<div class="service-tile-dot"></div>' : ''}
+    </div>`).join('');
+      }
+      buildServiceGrid();
+
+      function selectService(name, el) {
+        selectedService = name;
+        selectedPlan = '';
+        buildServiceGrid();
+      }
+
+      function buildPlanGrid() {
+        const plans = PLANS_MAP[selectedService] || PLANS_MAP['Other'];
+        document.getElementById('plan-grid').innerHTML = plans.map(p => `
+    <div class="plan-tile ${selectedPlan === p ? 'selected' : ''}" onclick="selectPlan('${p}',this)">${p}</div>`).join('');
+      }
+
+      function selectPlan(p) { selectedPlan = p; buildPlanGrid(); }
+
+      function changeCount(key, delta) {
+        if (key === 'totalSlots') { totalSlots = Math.max(2, Math.min(10, totalSlots + delta)); document.getElementById('val-totalSlots').textContent = totalSlots; }
+        else { openSlots = Math.max(1, Math.min(totalSlots - 1, openSlots + delta)); document.getElementById('val-openSlots').textContent = openSlots; }
+      }
+
+      function updateEarnings() {
+        const p = parseFloat(document.getElementById('slot-price').value);
+        const box = document.getElementById('earnings-box');
+        if (!p || p <= 0) { box.style.display = 'none'; return; }
+        box.style.display = 'block';
+        document.getElementById('e1').textContent = '$' + p.toFixed(2);
+        document.getElementById('e2').textContent = '-$' + (p * 0.05).toFixed(2);
+        document.getElementById('e3').textContent = '$' + (p * 0.95).toFixed(2);
+        document.getElementById('e4').textContent = '$' + (p * 0.95 * openSlots).toFixed(2) + '/mo';
+      }
+
+      function buildReviewCard() {
+        const svc = SERVICES_LIST.find(s => s.name === selectedService) || SERVICES_LIST[0];
+        const price = parseFloat(document.getElementById('slot-price').value) || 0;
+        document.getElementById('review-card').innerHTML = `
+    <div class="card-strip" style="background:${svc.color};height:4px"></div>
+    <div class="card-pad" style="padding:20px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+        <div class="service-icon" style="width:44px;height:44px;border-radius:12px;background:${svc.color}18;border:1.5px solid ${svc.color}40">
+          <svg viewBox="0 0 24 24" fill="none" stroke="${svc.color}" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
+        </div>
+        <div style="flex:1"><div class="fw-600">${selectedService}</div><div class="text-sm muted">${selectedPlan}</div></div>
+        <div class="mono accent fw-700">$${price.toFixed(2)}<span class="text-xs muted font-normal">/mo</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="my-stat"><div class="my-stat-val">${openSlots}/${totalSlots}</div><div class="my-stat-lbl">Open slots</div></div>
+        <div class="my-stat"><div class="my-stat-val accent">$${(price * 0.95 * openSlots).toFixed(2)}/mo</div><div class="my-stat-lbl">Your earnings</div></div>
+      </div>
+    </div>`;
+      }
+
+      function updateWizardUI() {
+        for (let i = 0; i < 4; i++) {
+          const num = document.getElementById('ws' + i);
+          const lbl = document.getElementById('wl' + i);
+          if (i < wizardStep) { num.className = 'ws-num ws-done'; num.innerHTML = '✓'; lbl.className = 'ws-label'; }
+          else if (i === wizardStep) { num.className = 'ws-num ws-active'; num.textContent = i + 1; lbl.className = 'ws-label ws-active-label'; }
+          else { num.className = 'ws-num ws-todo'; num.textContent = i + 1; lbl.className = 'ws-label'; }
+          if (i < 3) document.getElementById('wc' + i).style.background = i < wizardStep ? 'var(--accent)' : 'rgba(255,255,255,.08)';
+        }
+        document.querySelectorAll('.step-content').forEach((s, i) => { s.classList.toggle('active', i === wizardStep); });
+        document.getElementById('btn-back').disabled = wizardStep === 0;
+      }
+
+      function canAdvance() {
+        if (wizardStep === 0) return selectedService !== '';
+        if (wizardStep === 1) return selectedPlan !== '';
+        if (wizardStep === 2) return parseFloat(document.getElementById('slot-price').value) > 0;
+        return true;
+      }
+
+      function wizardNext() {
+        if (!canAdvance()) return;
+        if (wizardStep === 1) buildPlanGrid();
+        if (wizardStep === 2) buildReviewCard();
+        if (wizardStep === 3) { submitListing(); return; }
+        wizardStep++;
+        if (wizardStep === 1) buildPlanGrid();
+        updateWizardUI();
+      }
+
+      function wizardBack() {
+        if (wizardStep === 0) return;
+        wizardStep--;
+        updateWizardUI();
+      }
+
+      function submitListing() {
+        document.querySelector('.wizard-container').innerHTML = `
+    <div class="success-screen">
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="success-title">Listing submitted!</div>
+      <p class="success-sub">Your <strong style="color:var(--fg)">${selectedService}</strong> slot is live. We'll notify you when someone requests to join.</p>
+      <div style="margin-top:28px;display:flex;gap:12px">
+        <button class="btn-primary" onclick="showPage('dashboard')">Go to dashboard</button>
+        <button class="btn-outline" onclick="showPage('browse')">Browse listings</button>
+      </div>
+    </div>`;
+      }
+    </script>
+
+</body>
+
+</html>
